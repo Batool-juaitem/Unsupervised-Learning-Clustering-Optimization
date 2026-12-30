@@ -1,115 +1,98 @@
-# Unsupervised Learning – Clustering Optimization
+Unsupervised Learning: K-Means Clustering
 
-## Project Overview
+Project Overview
 
-This project focuses on applying and comparing Unsupervised Learning clustering algorithms using the **Seeds Dataset** from the UCI Machine Learning Repository.
+This project focuses on Unsupervised Learning using the Seeds Dataset and applies the K-Means clustering algorithm to group similar data points based on their features.
 
-The main goal is to group data points into clusters without using class labels during training, and compare different clustering approaches and optimization algorithms.
+The main goal is to explore the dataset, preprocess the data, apply K-Means clustering, and evaluate the clustering results using different performance metrics.
 
-## Dataset Description
+Dataset
 
-**Dataset:** Seeds Dataset – UCI Machine Learning Repository
+The project uses the Seeds Dataset from the UCI Machine Learning Repository.
 
-- Total Samples: 210
-- Features: 7 numerical features
-- Classes: 3 wheat varieties
-- Missing Values: None
+* Number of samples: 210
+* Number of features: 7 numerical features
+* Number of classes: 3
+* Samples per class: 70
 
-The dataset contains seven numerical measurements of wheat kernels:
+The dataset contains measurements of wheat kernels:
 
-- Area
-- Perimeter
-- Compactness
-- Kernel Length
-- Kernel Width
-- Asymmetry Coefficient
-- Kernel Groove Length
+* Area
+* Perimeter
+* Compactness
+* Kernel Length
+* Kernel Width
+* Asymmetry Coefficient
+* Kernel Groove Length
 
-The `Class` column is excluded from clustering training and is used only for optional external evaluation.
+The class label is not used during the clustering process because this project focuses on Unsupervised Learning.
 
-## Algorithms Used
+Dataset source: UCI Seeds Dataset
 
-### K-Means with Optimization Algorithms
+Project Objectives
 
-Five optimization algorithms were implemented to update K-Means centroids and minimize the Within-Cluster Sum of Squares (WCSS):
+* Explore and understand the Seeds Dataset.
+* Perform data preprocessing and feature scaling.
+* Apply the K-Means clustering algorithm.
+* Group similar data points into clusters.
+* Evaluate clustering performance using different metrics.
+* Visualize the clustering results.
 
-- Gradient Descent (GD)
-- Stochastic Gradient Descent (SGD)
-- Mini-Batch Gradient Descent
-- RMSProp
-- Adam
-
-### Hierarchical Clustering
-
-Agglomerative Hierarchical Clustering was applied using different linkage methods:
-
-- Single Linkage
-- Complete Linkage
-- Average Linkage
-- Ward Linkage
-
-### DBSCAN
-
-Density-Based Spatial Clustering of Applications with Noise was applied using different `eps` values and a fixed `min_samples` parameter to identify dense clusters and noise points.
-
-## Data Preprocessing
+Data Preprocessing
 
 The preprocessing stage includes:
 
-- Loading and inspecting the dataset.
-- Checking missing values and duplicate records.
-- Separating numerical features from the class label.
-- Applying StandardScaler to normalize feature scales.
-- Using PCA to visualize the data in two dimensions.
+1. Loading the Seeds Dataset.
+2. Assigning column names.
+3. Separating the numerical features from the class label.
+4. Applying StandardScaler to scale the features.
+5. Using PCA to reduce the data to two dimensions for visualization.
 
-PCA is used for visualization, while clustering is performed using the seven scaled features.
+Note: PCA is used for visualization only. K-Means clustering uses all seven scaled features.
 
-## Evaluation Metrics
+K-Means Clustering
 
-The clustering methods are evaluated using:
+K-Means is an Unsupervised Learning algorithm that divides data points into a predefined number of clusters.
 
-- **Silhouette Score:** Higher values indicate better-separated clusters.
-- **Davies-Bouldin Index:** Lower values indicate better clustering.
-- **Calinski-Harabasz Index:** Higher values generally indicate better-defined clusters.
-- **WCSS:** Measures the compactness of K-Means clusters.
+The algorithm works by:
 
-Additional external evaluation metrics:
+1. Initializing the cluster centroids.
+2. Assigning each data point to its nearest centroid.
+3. Updating each centroid based on the mean of its assigned points.
+4. Repeating the assignment and update steps until the centroids stabilize or the maximum number of iterations is reached.
 
-- Adjusted Rand Index (ARI)
-- Normalized Mutual Information (NMI)
+Main parameters:
 
-## Technologies and Libraries
+* Number of clusters (K): 3
+* Random State: 42
 
-- Python
-- NumPy
-- Pandas
-- Matplotlib
-- Seaborn
-- Scikit-learn
-- Jupyter Notebook
+Evaluation Metrics
 
-## Project Workflow
+The clustering performance is evaluated using:
 
-1. Data exploration and understanding.
-2. Data cleaning and preprocessing.
-3. Applying baseline K-Means clustering.
-4. Optimizing K-Means using different optimization algorithms.
-5. Applying Hierarchical Clustering and DBSCAN.
-6. Evaluating and comparing clustering performance.
+Metric	Purpose	Better Result
+WCSS	Measures the sum of squared distances between data points and their assigned centroids.	Lower
+Silhouette Score	Measures cluster compactness and separation.	Higher
+Davies-Bouldin Index	Measures similarity between clusters.	Lower
+Calinski-Harabasz Index	Measures the separation between clusters compared to their internal dispersion.	Higher
 
-## How to Run the Project
+Visualizations
 
-1. Clone or download this repository.
-2. Open the project notebooks using Jupyter Notebook or Google Colab.
-3. Upload or provide the Seeds Dataset.
-4. Run the notebooks in the appropriate project workflow order.
-5. Review the clustering results and final comparison.
+The project includes:
 
-## Project Objective
+* PCA scatter plots to visualize the clusters.
+* Cluster centroid visualization.
+* WCSS results to examine clustering compactness.
 
-The objective is to understand and compare different clustering techniques and optimization algorithms, analyze their performance using clustering evaluation metrics, and identify how different approaches affect clustering quality.
+Technologies Used
 
----
+* Python
+* NumPy
+* Pandas
+* Matplotlib
+* Scikit-learn
+* Jupyter Notebook
 
-**Project:** Unsupervised Learning – Clustering Optimization  
-**Dataset:** UCI Seeds Dataset
+Conclusion
+
+This project demonstrates the application of K-Means clustering on the Seeds Dataset. It covers data exploration, preprocessing, clustering, evaluation, and visualization to understand how Unsupervised Learning can identify patterns and group similar data points.
